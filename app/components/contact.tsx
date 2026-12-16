@@ -32,12 +32,12 @@ ${message}
     return (
         <section
             id="contact"
-            className="min-h-screen w-full bg-white dark:bg-[#0b0f1a] px-6 py-20 text-slate-900 dark:text-slate-100"
+            className="min-h-screen w-full bg-background py-20 text-foreground"
         >
-            <div className="mx-auto max-w-7xl">
+            <div className="portfolio-shell">
                 <FadeIn>
                     <h2 className="mb-16 text-4xl font-bold">
-                        <span className="mr-2 text-indigo-500">06.</span>
+                        <span className="mr-2 text-primary">06.</span>
                         Contact
                     </h2>
                 </FadeIn>
@@ -47,11 +47,11 @@ ${message}
                     <FadeIn delay={200}>
                         <div className="flex flex-col justify-between">
                             <div>
-                                <h3 className="mb-6 text-3xl font-bold text-slate-900 dark:text-white">
+                                <h3 className="mb-6 text-3xl font-bold text-foreground">
                                     Let's Connect
                                 </h3>
 
-                                <p className="mb-8 max-w-md text-slate-600 dark:text-slate-400">
+                                <p className="mb-8 max-w-md text-muted-foreground">
                                     I'm currently looking for internship and software
                                     engineering opportunities. Whether you have a
                                     question, project idea, or just want to connect,
@@ -61,17 +61,17 @@ ${message}
                                 <div className="space-y-6">
                                     <a
                                         href="mailto:harshwadari@gmail.com"
-                                        className="flex items-center gap-4 text-slate-600 dark:text-slate-300 transition-colors hover:text-indigo-500 dark:hover:text-indigo-400"
+                                        className="flex items-center gap-4 text-muted-foreground transition-colors hover:text-primary"
                                     >
-                                        <div className="flex h-12 w-12 items-center justify-center rounded-full border border-slate-200 bg-white shadow-sm dark:border-slate-800 dark:bg-[#11162a]">
+                                        <div className="flex h-12 w-12 items-center justify-center rounded-full border border-border bg-card shadow-sm">
                                             <Mail size={20} />
                                         </div>
 
                                         <span>harshwadari@gmail.com</span>
                                     </a>
 
-                                    <div className="flex items-center gap-4 text-slate-600 dark:text-slate-300">
-                                        <div className="flex h-12 w-12 items-center justify-center rounded-full border border-slate-200 bg-white shadow-sm dark:border-slate-800 dark:bg-[#11162a]">
+                                    <div className="flex items-center gap-4 text-muted-foreground">
+                                        <div className="flex h-12 w-12 items-center justify-center rounded-full border border-border bg-card shadow-sm">
                                             <MapPin size={20} />
                                         </div>
 
@@ -81,7 +81,7 @@ ${message}
                             </div>
 
                             <div className="mt-12">
-                                <h4 className="mb-4 text-lg font-semibold text-slate-900 dark:text-white">
+                                <h4 className="mb-4 text-lg font-semibold text-foreground">
                                     Connect With Me
                                 </h4>
 
@@ -89,7 +89,7 @@ ${message}
                                     <Link
                                         href="https://github.com/harshwadari"
                                         target="_blank"
-                                        className="flex h-12 w-12 items-center justify-center rounded-full border border-slate-200 bg-white text-slate-500 shadow-sm transition-all hover:border-indigo-500 hover:bg-indigo-500 hover:text-white dark:border-slate-800 dark:bg-[#11162a] dark:text-slate-400"
+                                        className="flex h-12 w-12 items-center justify-center rounded-full border border-border bg-card text-muted-foreground shadow-sm transition-all hover:border-primary hover:bg-primary hover:text-primary-foreground"
                                     >
                                         <Github size={20} />
                                     </Link>
@@ -97,7 +97,7 @@ ${message}
                                     <Link
                                         href="https://www.linkedin.com/in/harsh-wadari/"
                                         target="_blank"
-                                        className="flex h-12 w-12 items-center justify-center rounded-full border border-slate-200 bg-white text-slate-500 shadow-sm transition-all hover:border-indigo-500 hover:bg-indigo-500 hover:text-white dark:border-slate-800 dark:bg-[#11162a] dark:text-slate-400"
+                                        className="flex h-12 w-12 items-center justify-center rounded-full border border-border bg-card text-muted-foreground shadow-sm transition-all hover:border-primary hover:bg-primary hover:text-primary-foreground"
                                     >
                                         <Linkedin size={20} />
                                     </Link>
@@ -110,13 +110,13 @@ ${message}
                     <FadeIn delay={400}>
                         <form
                             onSubmit={handleSubmit}
-                            className="space-y-6 rounded-2xl border border-slate-200 bg-white p-8 shadow-xl dark:border-slate-800 dark:bg-[#11162a]"
+                            className="space-y-6 surface-card p-8 shadow-xl"
                         >
                             <div className="grid gap-6 md:grid-cols-2">
                                 <div className="space-y-2">
                                     <label
                                         htmlFor="name"
-                                        className="text-sm font-medium text-slate-600 dark:text-slate-400"
+                                        className="text-sm font-medium text-muted-foreground"
                                     >
                                         Name
                                     </label>
@@ -127,14 +127,14 @@ ${message}
                                         type="text"
                                         required
                                         placeholder="John Doe"
-                                        className="w-full rounded-lg border border-slate-200 bg-slate-50 px-4 py-3 text-slate-900 focus:border-indigo-500 focus:outline-none focus:ring-1 focus:ring-indigo-500 dark:border-slate-800 dark:bg-[#0b0f1a] dark:text-white"
+                                        className="w-full rounded-lg border border-border bg-muted px-4 py-3 text-foreground focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary"
                                     />
                                 </div>
 
                                 <div className="space-y-2">
                                     <label
                                         htmlFor="email"
-                                        className="text-sm font-medium text-slate-600 dark:text-slate-400"
+                                        className="text-sm font-medium text-muted-foreground"
                                     >
                                         Email
                                     </label>
@@ -145,7 +145,7 @@ ${message}
                                         type="email"
                                         required
                                         placeholder="john@example.com"
-                                        className="w-full rounded-lg border border-slate-200 bg-slate-50 px-4 py-3 text-slate-900 focus:border-indigo-500 focus:outline-none focus:ring-1 focus:ring-indigo-500 dark:border-slate-800 dark:bg-[#0b0f1a] dark:text-white"
+                                        className="w-full rounded-lg border border-border bg-muted px-4 py-3 text-foreground focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary"
                                     />
                                 </div>
                             </div>
@@ -153,7 +153,7 @@ ${message}
                             <div className="space-y-2">
                                 <label
                                     htmlFor="subject"
-                                    className="text-sm font-medium text-slate-600 dark:text-slate-400"
+                                    className="text-sm font-medium text-muted-foreground"
                                 >
                                     Subject
                                 </label>
@@ -164,14 +164,14 @@ ${message}
                                     type="text"
                                     required
                                     placeholder="Project Inquiry"
-                                    className="w-full rounded-lg border border-slate-200 bg-slate-50 px-4 py-3 text-slate-900 focus:border-indigo-500 focus:outline-none focus:ring-1 focus:ring-indigo-500 dark:border-slate-800 dark:bg-[#0b0f1a] dark:text-white"
+                                    className="w-full rounded-lg border border-border bg-muted px-4 py-3 text-foreground focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary"
                                 />
                             </div>
 
                             <div className="space-y-2">
                                 <label
                                     htmlFor="message"
-                                    className="text-sm font-medium text-slate-600 dark:text-slate-400"
+                                    className="text-sm font-medium text-muted-foreground"
                                 >
                                     Message
                                 </label>
@@ -182,13 +182,13 @@ ${message}
                                     rows={5}
                                     required
                                     placeholder="Your message here..."
-                                    className="w-full resize-none rounded-lg border border-slate-200 bg-slate-50 px-4 py-3 text-slate-900 focus:border-indigo-500 focus:outline-none focus:ring-1 focus:ring-indigo-500 dark:border-slate-800 dark:bg-[#0b0f1a] dark:text-white"
+                                    className="w-full resize-none rounded-lg border border-border bg-muted px-4 py-3 text-foreground focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary"
                                 />
                             </div>
 
                             <button
                                 type="submit"
-                                className="flex w-full items-center justify-center gap-2 rounded-lg bg-gradient-to-r from-indigo-500 to-purple-500 px-8 py-4 font-bold text-white shadow-lg shadow-indigo-500/20 transition-all hover:opacity-90"
+                                className="flex w-full items-center justify-center gap-2 button-primary px-8 py-4 font-bold"
                             >
                                 <Send size={18} />
                                 Send Message

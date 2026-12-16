@@ -1,16 +1,21 @@
 import type { Metadata } from "next"
-import { Geist, Geist_Mono } from "next/font/google"
+import { Geist, JetBrains_Mono, Space_Grotesk } from "next/font/google"
 import "./globals.css"
 import Header from "./components/header"
 import { ThemeProvider } from "./components/theme-provider"
+
+const display = Space_Grotesk({
+  variable: "--font-display",
+  subsets: ["latin"],
+})
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
   subsets: ["latin"],
 })
 
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
+const jetbrainsMono = JetBrains_Mono({
+  variable: "--font-jetbrains",
   subsets: ["latin"],
 })
 
@@ -27,7 +32,7 @@ export default function RootLayout({
   return (
     <html lang="en" suppressHydrationWarning>
       <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased`}
+        className={`${geistSans.variable} ${jetbrainsMono.variable} ${display.variable} font-sans antialiased`}
       >
         <ThemeProvider
           attribute="class"

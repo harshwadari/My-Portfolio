@@ -512,7 +512,7 @@ function useInView<T extends HTMLElement>() {
 /* -------------------------------------------------------------------------- */
 
 const iconButton =
-    "inline-flex items-center gap-2 rounded-xl px-5 py-3 text-sm font-semibold transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 focus-visible:ring-offset-2 focus-visible:ring-offset-white dark:focus-visible:ring-offset-[#0b0f1a]"
+    "inline-flex items-center gap-2 rounded-xl px-5 py-3 text-sm font-semibold transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background"
 
 function TiltCard({
     children,
@@ -531,7 +531,7 @@ function TiltCard({
         <div className="h-full" style={{ perspective: "1000px" }}>
             <div
                 ref={ref}
-                className={`group relative h-full rounded-2xl border border-slate-200 bg-white transition-[transform,border-color,box-shadow] duration-300 hover:border-indigo-500/50 hover:shadow-2xl hover:shadow-indigo-500/10 dark:border-slate-800 dark:bg-[#11162a] ${className}`}
+                className={`group relative h-full surface-card transition-[transform,border-color,box-shadow] duration-300 hover:border-primary/50 hover:shadow-2xl hover:shadow-primary/10 ${className}`}
                 style={{
                     transformStyle: "preserve-3d",
                     transform: "rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg))",
@@ -543,7 +543,7 @@ function TiltCard({
                     style={{
                         transform: "translateZ(1px)",
                         background:
-                            "radial-gradient(360px circle at var(--mx, 50%) var(--my, 50%), rgba(99,102,241,0.15), rgba(168,85,247,0.05) 40%, transparent 70%)",
+                            "radial-gradient(360px circle at var(--mx, 50%) var(--my, 50%), var(--glow), var(--glow-soft) 40%, transparent 70%)",
                     }}
                 />
                 <div className="relative h-full" style={{ transform: `translateZ(${depth}px)` }}>
@@ -567,15 +567,15 @@ function SectionHeading({
         <FadeIn>
             <div className="mb-10">
                 <h2 className="flex items-center gap-4 text-3xl font-bold sm:text-4xl">
-                    <span className="text-indigo-500">{index}</span>
+                    <span className="text-primary">{index}</span>
                     <span>{title}</span>
                     <span
                         aria-hidden="true"
-                        className="hidden h-px flex-1 bg-gradient-to-r from-indigo-500/40 to-transparent sm:block"
+                        className="hidden h-px flex-1 bg-gradient-to-r from-primary/40 to-transparent sm:block"
                     />
                 </h2>
                 {subtitle && (
-                    <p className="mt-3 max-w-3xl text-base text-slate-600 dark:text-slate-400 sm:text-lg">
+                    <p className="mt-3 max-w-3xl text-base text-muted-foreground sm:text-lg">
                         {subtitle}
                     </p>
                 )}
@@ -586,7 +586,7 @@ function SectionHeading({
 
 function Pill({ children }: { children: ReactNode }) {
     return (
-        <span className="rounded-full border border-slate-200/70 bg-slate-100 px-3 py-1 text-sm font-medium text-indigo-600 dark:border-slate-700/50 dark:bg-slate-800/50 dark:text-indigo-300">
+        <span className="rounded-full border border-border/70 bg-secondary px-3 py-1 text-sm font-medium text-primary">
             {children}
         </span>
     )
@@ -594,14 +594,14 @@ function Pill({ children }: { children: ReactNode }) {
 
 function CodeBlock({ code, label }: { code: string; label: string }) {
     return (
-        <div className="overflow-hidden rounded-xl border border-slate-200 bg-slate-50 dark:border-slate-800 dark:bg-[#0b0f1a]">
-            <div className="flex items-center gap-2 border-b border-slate-200 px-4 py-2 dark:border-slate-800">
-                <span className="h-2.5 w-2.5 rounded-full bg-indigo-500/70" />
-                <span className="h-2.5 w-2.5 rounded-full bg-purple-500/60" />
-                <span className="h-2.5 w-2.5 rounded-full bg-slate-400/50" />
-                <span className="ml-2 font-mono text-xs text-slate-500 dark:text-slate-400">{label}</span>
+        <div className="overflow-hidden rounded-xl border border-border bg-muted">
+            <div className="flex items-center gap-2 border-b border-border px-4 py-2">
+                <span className="h-2.5 w-2.5 rounded-full bg-primary/70" />
+                <span className="h-2.5 w-2.5 rounded-full bg-primary/60" />
+                <span className="h-2.5 w-2.5 rounded-full bg-secondary/50" />
+                <span className="ml-2 font-mono text-xs text-muted-foreground">{label}</span>
             </div>
-            <pre className="overflow-x-auto p-4 font-mono text-sm leading-relaxed text-slate-700 dark:text-slate-300">
+            <pre className="overflow-x-auto p-4 font-mono text-sm leading-relaxed text-foreground">
                 <code>{code}</code>
             </pre>
         </div>
@@ -614,8 +614,8 @@ function MetricBar({ label, value }: { label: string; value: number }) {
     return (
         <div ref={ref}>
             <div className="mb-1.5 flex items-baseline justify-between gap-4 text-sm">
-                <span className="text-slate-600 dark:text-slate-400">{label}</span>
-                <span className="font-mono font-semibold text-slate-900 dark:text-white">{value.toFixed(2)}%</span>
+                <span className="text-muted-foreground">{label}</span>
+                <span className="font-mono font-semibold text-foreground">{value.toFixed(2)}%</span>
             </div>
             <div
                 role="progressbar"
@@ -623,10 +623,10 @@ function MetricBar({ label, value }: { label: string; value: number }) {
                 aria-valuemin={0}
                 aria-valuemax={100}
                 aria-valuenow={value}
-                className="h-2 overflow-hidden rounded-full bg-slate-100 dark:bg-slate-800"
+                className="h-2 overflow-hidden rounded-full bg-secondary"
             >
                 <div
-                    className="h-full rounded-full bg-gradient-to-r from-indigo-500 to-purple-500 transition-[width] duration-1000 ease-out motion-reduce:transition-none"
+                    className="h-full rounded-full bg-gradient-to-r from-primary to-highlight transition-[width] duration-1000 ease-out motion-reduce:transition-none"
                     style={{ width: inView ? `${value}%` : "0%" }}
                 />
             </div>
@@ -640,7 +640,7 @@ function ClassTable({ rows, caption }: { rows: ClassRow[]; caption: string }) {
             <table className="w-full min-w-[420px] text-left text-sm">
                 <caption className="sr-only">{caption}</caption>
                 <thead>
-                    <tr className="border-b border-slate-200 text-xs uppercase tracking-wider text-slate-500 dark:border-slate-800 dark:text-slate-400">
+                    <tr className="border-b border-border text-xs uppercase tracking-wider text-muted-foreground">
                         <th scope="col" className="py-2 pr-4 font-semibold">Class</th>
                         <th scope="col" className="py-2 pr-4 font-semibold">Precision</th>
                         <th scope="col" className="py-2 pr-4 font-semibold">Recall</th>
@@ -650,12 +650,12 @@ function ClassTable({ rows, caption }: { rows: ClassRow[]; caption: string }) {
                 </thead>
                 <tbody>
                     {rows.map((r) => (
-                        <tr key={r.cls} className="border-b border-slate-100 last:border-0 dark:border-slate-800/60">
-                            <th scope="row" className="py-2.5 pr-4 font-medium text-slate-900 dark:text-white">{r.cls}</th>
-                            <td className="py-2.5 pr-4 font-mono text-slate-600 dark:text-slate-400">{r.p}</td>
-                            <td className="py-2.5 pr-4 font-mono text-slate-600 dark:text-slate-400">{r.r}</td>
-                            <td className="py-2.5 pr-4 font-mono text-indigo-600 dark:text-indigo-300">{r.f1}</td>
-                            <td className="py-2.5 font-mono text-slate-600 dark:text-slate-400">{r.n}</td>
+                        <tr key={r.cls} className="border-b border-border last:border-0">
+                            <th scope="row" className="py-2.5 pr-4 font-medium text-foreground">{r.cls}</th>
+                            <td className="py-2.5 pr-4 font-mono text-muted-foreground">{r.p}</td>
+                            <td className="py-2.5 pr-4 font-mono text-muted-foreground">{r.r}</td>
+                            <td className="py-2.5 pr-4 font-mono text-primary">{r.f1}</td>
+                            <td className="py-2.5 font-mono text-muted-foreground">{r.n}</td>
                         </tr>
                     ))}
                 </tbody>
@@ -687,7 +687,7 @@ function LayerArt({ kind }: { kind: LayerKind }) {
             strokeLinecap="round"
             aria-hidden="true"
             focusable={false}
-            className="h-full w-full text-indigo-500 dark:text-indigo-400"
+            className="h-full w-full text-primary"
         >
             {(kind === "pre" || kind === "overlay") && (
                 <>
@@ -775,11 +775,11 @@ function BrainStack() {
                             transform: `translate3d(${(i - 1.5) * 26}px, ${(1.5 - i) * 22}px, ${i * 52 - 78}px)`,
                         }}
                     >
-                        <div className="relative h-full w-full rounded-2xl border border-indigo-500/30 bg-white/90 p-3 shadow-xl shadow-indigo-500/10 dark:border-indigo-400/20 dark:bg-[#11162a]/95">
-                            <div className="h-[calc(100%-1.25rem)] rounded-lg bg-gradient-to-br from-indigo-500/10 via-transparent to-purple-500/10">
+                        <div className="relative h-full w-full rounded-2xl border border-primary/30 bg-card/90 p-3 shadow-xl shadow-primary/10">
+                            <div className="h-[calc(100%-1.25rem)] rounded-lg bg-gradient-to-br from-primary/10 via-transparent to-highlight/10">
                                 <LayerArt kind={layer.kind} />
                             </div>
-                            <span className="mt-1 block truncate text-center font-mono text-[10px] uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                            <span className="mt-1 block truncate text-center font-mono text-[10px] uppercase tracking-wider text-muted-foreground">
                                 {layer.label}
                             </span>
                         </div>
@@ -815,12 +815,12 @@ function MethodologyTabs() {
     const CurrentIcon = current.icon
 
     return (
-        <div className="rounded-2xl border border-slate-200 bg-white dark:border-slate-800 dark:bg-[#11162a]">
+        <div className="surface-card">
             <div
                 role="tablist"
                 aria-label="Methodology stages"
                 onKeyDown={onKeyDown}
-                className="flex gap-1 overflow-x-auto border-b border-slate-200 p-2 dark:border-slate-800"
+                className="flex gap-1 overflow-x-auto border-b border-border p-2"
             >
                 {METHODOLOGY.map((m, i) => {
                     const Icon = m.icon
@@ -838,10 +838,10 @@ function MethodologyTabs() {
                             aria-controls={`method-panel-${m.id}`}
                             tabIndex={selected ? 0 : -1}
                             onClick={() => setActive(i)}
-                            className={`inline-flex shrink-0 items-center gap-2 rounded-lg px-4 py-2.5 text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 ${
+                            className={`inline-flex shrink-0 items-center gap-2 rounded-lg px-4 py-2.5 text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary ${
                                 selected
-                                    ? "bg-indigo-500/10 text-indigo-600 dark:text-indigo-300"
-                                    : "text-slate-500 hover:bg-slate-100 hover:text-slate-900 dark:text-slate-400 dark:hover:bg-slate-800/60 dark:hover:text-white"
+                                    ? "bg-primary/10 text-primary"
+                                    : "text-muted-foreground hover:bg-secondary hover:text-foreground"
                             }`}
                         >
                             <Icon size={16} aria-hidden="true" />
@@ -857,15 +857,15 @@ function MethodologyTabs() {
                 id={`method-panel-${current.id}`}
                 aria-labelledby={`method-tab-${current.id}`}
                 tabIndex={0}
-                className="p-6 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 sm:p-8"
+                className="p-6 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary sm:p-8"
             >
                 <div className="mb-6 flex items-start gap-4">
-                    <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-indigo-500/10 text-indigo-500 dark:text-indigo-400">
+                    <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-primary/10 text-primary">
                         <CurrentIcon size={22} aria-hidden="true" />
                     </span>
                     <div className="min-w-0">
-                        <h3 className="text-xl font-bold text-slate-900 dark:text-white sm:text-2xl">{current.title}</h3>
-                        <p className="mt-1 break-words font-mono text-xs text-slate-500 dark:text-slate-400">{current.file}</p>
+                        <h3 className="text-xl font-bold text-foreground sm:text-2xl">{current.title}</h3>
+                        <p className="mt-1 break-words font-mono text-xs text-muted-foreground">{current.file}</p>
                     </div>
                 </div>
 
@@ -873,10 +873,10 @@ function MethodologyTabs() {
                     {current.rows.map((row) => (
                         <div
                             key={row.label}
-                            className="grid gap-1 rounded-xl border border-slate-200/80 bg-slate-50 px-4 py-3 dark:border-slate-800 dark:bg-[#0b0f1a]/60 sm:grid-cols-[14rem_1fr] sm:gap-6"
+                            className="grid gap-1 rounded-xl border border-border/80 bg-muted px-4 py-3 sm:grid-cols-[14rem_1fr] sm:gap-6"
                         >
-                            <dt className="text-sm font-semibold text-indigo-600 dark:text-indigo-300">{row.label}</dt>
-                            <dd className="break-words text-sm leading-relaxed text-slate-600 dark:text-slate-400">{row.value}</dd>
+                            <dt className="text-sm font-semibold text-primary">{row.label}</dt>
+                            <dd className="break-words text-sm leading-relaxed text-muted-foreground">{row.value}</dd>
                         </div>
                     ))}
                 </dl>
@@ -893,20 +893,20 @@ export default function BrainTumorProjectDescription() {
     return (
         <article
             aria-labelledby="brain-tumor-title"
-            className="relative w-full overflow-hidden bg-white px-6 py-20 text-slate-900 dark:bg-[#0b0f1a] dark:text-slate-100"
+            className="relative w-full overflow-hidden bg-background px-6 py-20 text-foreground"
         >
             {/* Ambient background accents */}
             <div
                 aria-hidden="true"
-                className="pointer-events-none absolute -top-32 right-0 h-96 w-96 rounded-full bg-indigo-500/10 blur-3xl"
+                className="pointer-events-none absolute -top-32 right-0 h-96 w-96 rounded-full bg-primary/10 blur-3xl"
             />
             <div
                 aria-hidden="true"
-                className="pointer-events-none absolute left-0 top-[40%] h-96 w-96 rounded-full bg-purple-500/10 blur-3xl"
+                className="pointer-events-none absolute left-0 top-[40%] h-96 w-96 rounded-full bg-primary/10 blur-3xl"
             />
             <div
                 aria-hidden="true"
-                className="pointer-events-none absolute bottom-0 right-0 h-96 w-96 rounded-full bg-indigo-500/10 blur-3xl"
+                className="pointer-events-none absolute bottom-0 right-0 h-96 w-96 rounded-full bg-primary/10 blur-3xl"
             />
 
             <div className="relative mx-auto max-w-7xl space-y-24">
@@ -915,7 +915,7 @@ export default function BrainTumorProjectDescription() {
                     <FadeIn>
                         <Link
                             href={LINKS.back}
-                            className="mb-10 inline-flex items-center gap-2 rounded-md text-sm font-medium text-indigo-500 transition-colors hover:text-indigo-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 dark:text-indigo-400 dark:hover:text-indigo-300"
+                            className="mb-10 inline-flex items-center gap-2 rounded-md text-sm font-medium text-primary transition-colors hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
                         >
                             <ArrowLeft size={16} aria-hidden="true" /> Back to Projects
                         </Link>
@@ -924,18 +924,18 @@ export default function BrainTumorProjectDescription() {
                     <div className="grid items-center gap-12 lg:grid-cols-[1.15fr_0.85fr]">
                         <FadeIn delay={100}>
                             <div>
-                                <span className="mb-5 inline-flex items-center gap-2 rounded-full border border-indigo-500/20 bg-indigo-500/10 px-4 py-1.5 font-mono text-xs font-medium text-indigo-600 dark:text-indigo-300">
+                                <span className="mb-5 inline-flex items-center gap-2 rounded-full border border-primary/20 bg-primary/10 px-4 py-1.5 font-mono text-xs font-medium text-primary">
                                     <Activity size={14} aria-hidden="true" /> BE Major Project · Deep Learning + Machine Learning
                                 </span>
 
                                 <h1 id="brain-tumor-title" className="text-4xl font-bold leading-tight sm:text-5xl">
                                     Brain Tumor MRI{" "}
-                                    <span className="bg-gradient-to-r from-indigo-500 to-purple-500 bg-clip-text text-transparent">
+                                    <span className="bg-gradient-to-r from-primary to-highlight bg-clip-text text-transparent">
                                         Segmentation &amp; Classification
                                     </span>
                                 </h1>
 
-                                <p className="mt-6 text-lg leading-relaxed text-slate-600 dark:text-slate-400">
+                                <p className="mt-6 text-lg leading-relaxed text-muted-foreground">
                                     An end-to-end deep learning and machine learning pipeline for brain tumor segmentation and
                                     multi-class classification from T1-weighted MRI scans. The system segments tumor regions using a
                                     U-Net deep learning model, extracts GLCM texture features from the segmented ROI, reduces
@@ -957,7 +957,7 @@ export default function BrainTumorProjectDescription() {
                                         href={LINKS.demo}
                                         target="_blank"
                                         rel="noopener noreferrer"
-                                        className={`${iconButton} bg-gradient-to-r from-indigo-500 to-purple-500 text-white shadow-lg shadow-indigo-500/25 hover:shadow-xl hover:shadow-indigo-500/30`}
+                                        className={`${iconButton} button-primary shadow-lg shadow-primary/25 hover:shadow-xl hover:shadow-primary/30`}
                                     >
                                         Live Demo <ExternalLink size={16} aria-hidden="true" />
                                     </Link>
@@ -965,7 +965,7 @@ export default function BrainTumorProjectDescription() {
                                         href={LINKS.github}
                                         target="_blank"
                                         rel="noopener noreferrer"
-                                        className={`${iconButton} border border-slate-200 text-slate-700 hover:border-indigo-500/50 hover:text-indigo-600 dark:border-slate-700 dark:text-slate-200 dark:hover:text-indigo-300`}
+                                        className={`${iconButton} border border-border text-foreground hover:border-primary/50 hover:text-primary`}
                                     >
                                         <Github size={16} aria-hidden="true" /> View on GitHub
                                     </Link>
@@ -985,11 +985,11 @@ export default function BrainTumorProjectDescription() {
                                 <FadeIn delay={i * 100}>
                                     <TiltCard max={8} depth={18}>
                                         <div className="p-5 sm:p-6">
-                                            <p className="bg-gradient-to-r from-indigo-500 to-purple-500 bg-clip-text text-3xl font-bold text-transparent sm:text-4xl">
+                                            <p className="bg-gradient-to-r from-primary to-highlight bg-clip-text text-3xl font-bold text-transparent sm:text-4xl">
                                                 {s.value}
                                             </p>
-                                            <p className="mt-2 font-semibold text-slate-900 dark:text-white">{s.label}</p>
-                                            <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">{s.sub}</p>
+                                            <p className="mt-2 font-semibold text-foreground">{s.label}</p>
+                                            <p className="mt-1 text-sm text-muted-foreground">{s.sub}</p>
                                         </div>
                                     </TiltCard>
                                 </FadeIn>
@@ -1004,14 +1004,14 @@ export default function BrainTumorProjectDescription() {
                     <h3 id="overview-heading" className="sr-only">Project Overview</h3>
                     <div className="grid gap-8 lg:grid-cols-2">
                         <FadeIn>
-                            <p className="text-base leading-relaxed text-slate-600 dark:text-slate-400 sm:text-lg">
+                            <p className="text-base leading-relaxed text-muted-foreground sm:text-lg">
                                 This project addresses the problem of automated brain tumor detection and classification from MRI
                                 scans. Manual analysis of brain MRI images by radiologists is time-consuming and prone to
                                 variability. This system automates the process through a multi-stage pipeline, and is implemented as
                                 a deployable web application with a FastAPI REST backend and a Streamlit-based frontend dashboard.
                             </p>
                             <div className="mt-6 flex flex-wrap items-center gap-2">
-                                <span className="text-sm font-semibold text-slate-900 dark:text-white">Target classes:</span>
+                                <span className="text-sm font-semibold text-foreground">Target classes:</span>
                                 {["Glioma", "Meningioma", "Pituitary"].map((c) => (
                                     <Pill key={c}>{c}</Pill>
                                 ))}
@@ -1023,12 +1023,12 @@ export default function BrainTumorProjectDescription() {
                                 {OVERVIEW_STEPS.map((step, i) => (
                                     <li
                                         key={step}
-                                        className="flex items-start gap-4 rounded-xl border border-slate-200 bg-white p-4 dark:border-slate-800 dark:bg-[#11162a]"
+                                        className="flex items-start gap-4 rounded-xl border border-border bg-card p-4"
                                     >
-                                        <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-indigo-500/10 font-mono text-sm font-semibold text-indigo-600 dark:text-indigo-300">
+                                        <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-primary/10 font-mono text-sm font-semibold text-primary">
                                             {i + 1}
                                         </span>
-                                        <span className="pt-1 text-slate-700 dark:text-slate-300">{step}</span>
+                                        <span className="pt-1 text-foreground">{step}</span>
                                     </li>
                                 ))}
                             </ol>
@@ -1049,15 +1049,15 @@ export default function BrainTumorProjectDescription() {
                                         <TiltCard max={7} depth={16}>
                                             <div className="p-6">
                                                 <span
-                                                    className="mb-4 flex h-12 w-12 items-center justify-center rounded-xl bg-gradient-to-br from-indigo-500/15 to-purple-500/15 text-indigo-500 dark:text-indigo-400"
+                                                    className="mb-4 flex h-12 w-12 items-center justify-center rounded-xl bg-gradient-to-br from-primary/15 to-highlight/15 text-primary"
                                                     style={{ transform: "translateZ(24px)" }}
                                                 >
                                                     <Icon size={24} aria-hidden="true" />
                                                 </span>
-                                                <h4 className="mb-2 text-lg font-bold text-slate-900 transition-colors group-hover:text-indigo-500 dark:text-white dark:group-hover:text-indigo-400">
+                                                <h4 className="mb-2 text-lg font-bold text-foreground transition-colors group-hover:text-primary">
                                                     {f.title}
                                                 </h4>
-                                                <p className="text-sm leading-relaxed text-slate-600 dark:text-slate-400">{f.text}</p>
+                                                <p className="text-sm leading-relaxed text-muted-foreground">{f.text}</p>
                                             </div>
                                         </TiltCard>
                                     </FadeIn>
@@ -1082,15 +1082,15 @@ export default function BrainTumorProjectDescription() {
                                     <TiltCard max={9} depth={18}>
                                         <div className="flex h-full flex-col p-5">
                                             <span
-                                                className="mb-3 inline-flex h-9 w-9 items-center justify-center rounded-full bg-gradient-to-br from-indigo-500 to-purple-500 font-mono text-sm font-bold text-white shadow-md shadow-indigo-500/30"
+                                                className="mb-3 inline-flex h-9 w-9 items-center justify-center rounded-full bg-gradient-to-br from-primary to-highlight font-mono text-sm font-bold text-primary-foreground shadow-md shadow-primary/30"
                                                 style={{ transform: "translateZ(26px)" }}
                                             >
                                                 {i + 1}
                                             </span>
-                                            <h4 className="font-bold text-slate-900 transition-colors group-hover:text-indigo-500 dark:text-white dark:group-hover:text-indigo-400">
+                                            <h4 className="font-bold text-foreground transition-colors group-hover:text-primary">
                                                 {step.title}
                                             </h4>
-                                            <p className="mt-1 text-sm leading-relaxed text-slate-600 dark:text-slate-400">{step.detail}</p>
+                                            <p className="mt-1 text-sm leading-relaxed text-muted-foreground">{step.detail}</p>
                                         </div>
                                     </TiltCard>
                                 </FadeIn>
@@ -1123,16 +1123,16 @@ export default function BrainTumorProjectDescription() {
                                     <TiltCard max={6}>
                                         <div className="p-6">
                                             <div className="mb-3 flex items-center gap-3">
-                                                <span className="flex h-10 w-10 items-center justify-center rounded-lg bg-indigo-500/10 text-indigo-500 dark:text-indigo-400">
+                                                <span className="flex h-10 w-10 items-center justify-center rounded-lg bg-primary/10 text-primary">
                                                     <Cpu size={20} aria-hidden="true" />
                                                 </span>
                                                 <div>
-                                                    <h4 className="text-lg font-bold text-slate-900 dark:text-white">{m.model}</h4>
-                                                    <p className="text-sm text-indigo-600 dark:text-indigo-300">{m.role}</p>
+                                                    <h4 className="text-lg font-bold text-foreground">{m.model}</h4>
+                                                    <p className="text-sm text-primary">{m.role}</p>
                                                 </div>
                                             </div>
-                                            <p className="mb-3 text-sm leading-relaxed text-slate-600 dark:text-slate-400">{m.details}</p>
-                                            <code className="block break-all rounded-md bg-slate-100 px-2.5 py-1.5 font-mono text-xs text-slate-600 dark:bg-slate-800/60 dark:text-slate-300">
+                                            <p className="mb-3 text-sm leading-relaxed text-muted-foreground">{m.details}</p>
+                                            <code className="block break-all rounded-md bg-secondary px-2.5 py-1.5 font-mono text-xs text-muted-foreground">
                                                 {m.file}
                                             </code>
                                         </div>
@@ -1156,19 +1156,19 @@ export default function BrainTumorProjectDescription() {
                             <TiltCard max={4}>
                                 <div className="p-6 sm:p-8">
                                     <div className="mb-5 flex items-center gap-3">
-                                        <Database size={22} className="text-indigo-500 dark:text-indigo-400" aria-hidden="true" />
-                                        <h4 className="text-xl font-bold text-slate-900 dark:text-white">Primary Dataset: BRISC 2025</h4>
+                                        <Database size={22} className="text-primary" aria-hidden="true" />
+                                        <h4 className="text-xl font-bold text-foreground">Primary Dataset: BRISC 2025</h4>
                                     </div>
                                     <dl className="space-y-3">
                                         {DATASET_FACTS.map((d) => (
                                             <div key={d.label} className="grid gap-1 sm:grid-cols-[9rem_1fr] sm:gap-4">
-                                                <dt className="text-sm font-semibold text-indigo-600 dark:text-indigo-300">{d.label}</dt>
-                                                <dd className="text-sm text-slate-600 dark:text-slate-400">{d.value}</dd>
+                                                <dt className="text-sm font-semibold text-primary">{d.label}</dt>
+                                                <dd className="text-sm text-muted-foreground">{d.value}</dd>
                                             </div>
                                         ))}
                                     </dl>
-                                    <p className="mt-5 text-sm leading-relaxed text-slate-600 dark:text-slate-400">
-                                        Organized under <code className="rounded bg-slate-100 px-1.5 py-0.5 font-mono text-xs dark:bg-slate-800/60">brisc2025/</code>{" "}
+                                    <p className="mt-5 text-sm leading-relaxed text-muted-foreground">
+                                        Organized under <code className="rounded bg-secondary px-1.5 py-0.5 font-mono text-xs">brisc2025/</code>{" "}
                                         with <code className="font-mono text-xs">classification_task/</code>,{" "}
                                         <code className="font-mono text-xs">segmentation_task/</code>, and{" "}
                                         <code className="font-mono text-xs">no_tumor/</code>.
@@ -1181,14 +1181,14 @@ export default function BrainTumorProjectDescription() {
                             <TiltCard max={4}>
                                 <div className="p-6 sm:p-8">
                                     <div className="mb-5 flex items-center gap-3">
-                                        <Boxes size={22} className="text-indigo-500 dark:text-indigo-400" aria-hidden="true" />
-                                        <h4 className="text-xl font-bold text-slate-900 dark:text-white">Processed Datasets (DATASET/)</h4>
+                                        <Boxes size={22} className="text-primary" aria-hidden="true" />
+                                        <h4 className="text-xl font-bold text-foreground">Processed Datasets (DATASET/)</h4>
                                     </div>
                                     <ul className="space-y-3">
                                         {PROCESSED_DATASETS.map((d) => (
                                             <li key={d.name} className="text-sm">
-                                                <code className="font-mono text-indigo-600 dark:text-indigo-300">{d.name}</code>
-                                                <span className="text-slate-600 dark:text-slate-400"> — {d.text}</span>
+                                                <code className="font-mono text-primary">{d.name}</code>
+                                                <span className="text-muted-foreground"> — {d.text}</span>
                                             </li>
                                         ))}
                                     </ul>
@@ -1212,10 +1212,10 @@ export default function BrainTumorProjectDescription() {
                             <TiltCard max={3}>
                                 <div className="p-6 sm:p-8">
                                     <div className="mb-1 flex items-center gap-3">
-                                        <Gauge size={22} className="text-indigo-500 dark:text-indigo-400" aria-hidden="true" />
-                                        <h4 className="text-xl font-bold text-slate-900 dark:text-white">U-Net Segmentation</h4>
+                                        <Gauge size={22} className="text-primary" aria-hidden="true" />
+                                        <h4 className="text-xl font-bold text-foreground">U-Net Segmentation</h4>
                                     </div>
-                                    <p className="mb-6 font-mono text-xs text-slate-500 dark:text-slate-400">U-Net_Evaluation.ipynb · Test set</p>
+                                    <p className="mb-6 font-mono text-xs text-muted-foreground">U-Net_Evaluation.ipynb · Test set</p>
                                     <div className="space-y-4">
                                         {UNET_METRICS.map((m) => (
                                             <MetricBar key={m.label} label={m.label} value={m.value} />
@@ -1230,10 +1230,10 @@ export default function BrainTumorProjectDescription() {
                                 <TiltCard max={3}>
                                     <div className="p-6 sm:p-8">
                                         <div className="mb-1 flex items-center gap-3">
-                                            <Scale size={22} className="text-indigo-500 dark:text-indigo-400" aria-hidden="true" />
-                                            <h4 className="text-xl font-bold text-slate-900 dark:text-white">SVM Classification</h4>
+                                            <Scale size={22} className="text-primary" aria-hidden="true" />
+                                            <h4 className="text-xl font-bold text-foreground">SVM Classification</h4>
                                         </div>
-                                        <p className="mb-6 font-mono text-xs text-slate-500 dark:text-slate-400">Training_SVM.ipynb · 830 test samples</p>
+                                        <p className="mb-6 font-mono text-xs text-muted-foreground">Training_SVM.ipynb · 830 test samples</p>
                                         <div className="mb-6 space-y-4">
                                             {SVM_METRICS.map((m) => (
                                                 <MetricBar key={m.label} label={m.label} value={m.value} />
@@ -1248,10 +1248,10 @@ export default function BrainTumorProjectDescription() {
                                 <TiltCard max={3}>
                                     <div className="p-6 sm:p-8">
                                         <div className="mb-1 flex items-center gap-3">
-                                            <Scale size={22} className="text-indigo-500 dark:text-indigo-400" aria-hidden="true" />
-                                            <h4 className="text-xl font-bold text-slate-900 dark:text-white">KNN Classification</h4>
+                                            <Scale size={22} className="text-primary" aria-hidden="true" />
+                                            <h4 className="text-xl font-bold text-foreground">KNN Classification</h4>
                                         </div>
-                                        <p className="mb-6 font-mono text-xs text-slate-500 dark:text-slate-400">Training_KNN_Final.ipynb · 830 test samples</p>
+                                        <p className="mb-6 font-mono text-xs text-muted-foreground">Training_KNN_Final.ipynb · 830 test samples</p>
                                         <div className="mb-6 space-y-4">
                                             {KNN_METRICS.map((m) => (
                                                 <MetricBar key={m.label} label={m.label} value={m.value} />
@@ -1270,13 +1270,13 @@ export default function BrainTumorProjectDescription() {
 
                     <FadeIn delay={100}>
                         <div className="mt-6 grid gap-4 sm:grid-cols-2">
-                            <div className="rounded-xl border border-slate-200 bg-slate-50 p-5 dark:border-slate-800 dark:bg-[#11162a]">
-                                <p className="text-sm font-semibold text-indigo-600 dark:text-indigo-300">Best SVM hyperparameters</p>
-                                <p className="mt-1 font-mono text-sm text-slate-700 dark:text-slate-300">C = 10, kernel = linear</p>
+                            <div className="rounded-xl border border-border bg-muted p-5">
+                                <p className="text-sm font-semibold text-primary">Best SVM hyperparameters</p>
+                                <p className="mt-1 font-mono text-sm text-foreground">C = 10, kernel = linear</p>
                             </div>
-                            <div className="rounded-xl border border-slate-200 bg-slate-50 p-5 dark:border-slate-800 dark:bg-[#11162a]">
-                                <p className="text-sm font-semibold text-indigo-600 dark:text-indigo-300">Best KNN hyperparameters</p>
-                                <p className="mt-1 font-mono text-sm text-slate-700 dark:text-slate-300">
+                            <div className="rounded-xl border border-border bg-muted p-5">
+                                <p className="text-sm font-semibold text-primary">Best KNN hyperparameters</p>
+                                <p className="mt-1 font-mono text-sm text-foreground">
                                     n_neighbors = 7, weights = distance, metric = manhattan
                                 </p>
                             </div>
@@ -1289,12 +1289,12 @@ export default function BrainTumorProjectDescription() {
                     <SectionHeading index="08." title="Project Structure" />
                     <h3 id="structure-heading" className="sr-only">Project Structure</h3>
                     <FadeIn>
-                        <div className="overflow-hidden rounded-2xl border border-slate-200 bg-white dark:border-slate-800 dark:bg-[#11162a]">
-                            <div className="flex items-center gap-2 border-b border-slate-200 px-5 py-3 dark:border-slate-800">
-                                <FolderTree size={16} className="text-indigo-500 dark:text-indigo-400" aria-hidden="true" />
-                                <span className="font-mono text-xs text-slate-500 dark:text-slate-400">BE_Major_Project</span>
+                        <div className="overflow-hidden surface-card">
+                            <div className="flex items-center gap-2 border-b border-border px-5 py-3">
+                                <FolderTree size={16} className="text-primary" aria-hidden="true" />
+                                <span className="font-mono text-xs text-muted-foreground">BE_Major_Project</span>
                             </div>
-                            <pre className="overflow-x-auto p-5 font-mono text-xs leading-relaxed text-slate-700 dark:text-slate-300 sm:text-sm">
+                            <pre className="overflow-x-auto p-5 font-mono text-xs leading-relaxed text-foreground sm:text-sm">
                                 <code>{TREE}</code>
                             </pre>
                         </div>
@@ -1313,11 +1313,11 @@ export default function BrainTumorProjectDescription() {
                     <div className="grid gap-6 lg:grid-cols-2">
                         <FadeIn>
                             <div className="space-y-4">
-                                <h4 className="flex items-center gap-2 text-lg font-bold text-slate-900 dark:text-white">
-                                    <Terminal size={18} className="text-indigo-500 dark:text-indigo-400" aria-hidden="true" /> Setup
+                                <h4 className="flex items-center gap-2 text-lg font-bold text-foreground">
+                                    <Terminal size={18} className="text-primary" aria-hidden="true" /> Setup
                                 </h4>
                                 <CodeBlock code={SETUP_CODE} label="terminal" />
-                                <p className="text-sm text-slate-600 dark:text-slate-400">
+                                <p className="text-sm text-muted-foreground">
                                     Python 3.x (developed with Anaconda). GPU support (NVIDIA CUDA + cuDNN) is recommended for U-Net
                                     inference. A <code className="font-mono text-xs">requirements.txt</code> is not present in the
                                     repository, so install the dependencies manually.
@@ -1327,8 +1327,8 @@ export default function BrainTumorProjectDescription() {
 
                         <FadeIn delay={150}>
                             <div className="space-y-4">
-                                <h4 className="flex items-center gap-2 text-lg font-bold text-slate-900 dark:text-white">
-                                    <Rocket size={18} className="text-indigo-500 dark:text-indigo-400" aria-hidden="true" /> Run
+                                <h4 className="flex items-center gap-2 text-lg font-bold text-foreground">
+                                    <Rocket size={18} className="text-primary" aria-hidden="true" /> Run
                                 </h4>
                                 <CodeBlock code={BACKEND_CODE} label="terminal 1 · backend" />
                                 <CodeBlock code={FRONTEND_CODE} label="terminal 2 · frontend" />
@@ -1337,8 +1337,8 @@ export default function BrainTumorProjectDescription() {
                     </div>
 
                     <FadeIn delay={100}>
-                        <div className="mt-8 rounded-2xl border border-slate-200 bg-white p-6 dark:border-slate-800 dark:bg-[#11162a] sm:p-8">
-                            <h4 className="mb-4 text-lg font-bold text-slate-900 dark:text-white">Using the Application</h4>
+                        <div className="mt-8 surface-card p-6 sm:p-8">
+                            <h4 className="mb-4 text-lg font-bold text-foreground">Using the Application</h4>
                             <ol className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
                                 {[
                                     ["Check Connectivity", "The sidebar shows the backend connection status."],
@@ -1347,12 +1347,12 @@ export default function BrainTumorProjectDescription() {
                                     ["View Results", "See dual SVM/KNN classification with probability charts, the 5-stage image pipeline, and detailed diagnostic data."],
                                 ].map(([title, text], i) => (
                                     <li key={title} className="flex gap-3">
-                                        <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-indigo-500/10 font-mono text-xs font-semibold text-indigo-600 dark:text-indigo-300">
+                                        <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-primary/10 font-mono text-xs font-semibold text-primary">
                                             {i + 1}
                                         </span>
                                         <div>
-                                            <p className="font-semibold text-slate-900 dark:text-white">{title}</p>
-                                            <p className="mt-1 text-sm text-slate-600 dark:text-slate-400">{text}</p>
+                                            <p className="font-semibold text-foreground">{title}</p>
+                                            <p className="mt-1 text-sm text-muted-foreground">{text}</p>
                                         </div>
                                     </li>
                                 ))}
@@ -1366,24 +1366,24 @@ export default function BrainTumorProjectDescription() {
                     <SectionHeading index="10." title="API Endpoints" />
                     <h3 id="api-heading" className="sr-only">API Endpoints</h3>
                     <FadeIn>
-                        <div className="overflow-hidden rounded-2xl border border-slate-200 bg-white dark:border-slate-800 dark:bg-[#11162a]">
-                            <ul className="divide-y divide-slate-100 dark:divide-slate-800/70">
+                        <div className="overflow-hidden surface-card">
+                            <ul className="divide-y divide-slate-100">
                                 {ENDPOINTS.map((e) => (
                                     <li
                                         key={`${e.method}-${e.path}`}
-                                        className="grid gap-2 px-5 py-4 transition-colors hover:bg-indigo-500/5 sm:grid-cols-[5rem_18rem_1fr] sm:items-center sm:gap-4"
+                                        className="grid gap-2 px-5 py-4 transition-colors hover:bg-primary/5 sm:grid-cols-[5rem_18rem_1fr] sm:items-center sm:gap-4"
                                     >
                                         <span
                                             className={`w-fit rounded-md px-2.5 py-1 font-mono text-xs font-bold ${
                                                 e.method === "POST"
-                                                    ? "bg-purple-500/15 text-purple-600 dark:text-purple-300"
-                                                    : "bg-indigo-500/10 text-indigo-600 dark:text-indigo-300"
+                                                    ? "bg-primary/15 text-primary"
+                                                    : "bg-primary/10 text-primary"
                                             }`}
                                         >
                                             {e.method}
                                         </span>
-                                        <code className="break-all font-mono text-sm text-slate-900 dark:text-white">{e.path}</code>
-                                        <span className="text-sm text-slate-600 dark:text-slate-400">{e.text}</span>
+                                        <code className="break-all font-mono text-sm text-foreground">{e.path}</code>
+                                        <span className="text-sm text-muted-foreground">{e.text}</span>
                                     </li>
                                 ))}
                             </ul>
@@ -1401,7 +1401,7 @@ export default function BrainTumorProjectDescription() {
                                 <FadeIn delay={(i % 3) * 80}>
                                     <TiltCard max={5}>
                                         <div className="p-5">
-                                            <h4 className="mb-3 text-sm font-semibold uppercase tracking-wider text-indigo-600 dark:text-indigo-300">
+                                            <h4 className="mb-3 text-sm font-semibold uppercase tracking-wider text-primary">
                                                 {t.category}
                                             </h4>
                                             <ul className="flex flex-wrap gap-2">
@@ -1427,17 +1427,17 @@ export default function BrainTumorProjectDescription() {
                     <div className="grid gap-8 lg:grid-cols-2">
                         <FadeIn>
                             <div>
-                                <h4 className="mb-4 flex items-center gap-2 text-lg font-bold text-slate-900 dark:text-white">
-                                    <AlertTriangle size={18} className="text-indigo-500 dark:text-indigo-400" aria-hidden="true" /> Limitations / Notes
+                                <h4 className="mb-4 flex items-center gap-2 text-lg font-bold text-foreground">
+                                    <AlertTriangle size={18} className="text-primary" aria-hidden="true" /> Limitations / Notes
                                 </h4>
                                 <ul className="space-y-3">
                                     {LIMITATIONS.map((l) => (
                                         <li
                                             key={l.title}
-                                            className="rounded-xl border border-slate-200 bg-white p-4 dark:border-slate-800 dark:bg-[#11162a]"
+                                            className="rounded-xl border border-border bg-card p-4"
                                         >
-                                            <p className="font-semibold text-slate-900 dark:text-white">{l.title}</p>
-                                            <p className="mt-1 text-sm leading-relaxed text-slate-600 dark:text-slate-400">{l.text}</p>
+                                            <p className="font-semibold text-foreground">{l.title}</p>
+                                            <p className="mt-1 text-sm leading-relaxed text-muted-foreground">{l.text}</p>
                                         </li>
                                     ))}
                                 </ul>
@@ -1446,19 +1446,19 @@ export default function BrainTumorProjectDescription() {
 
                         <FadeIn delay={150}>
                             <div>
-                                <h4 className="mb-1 flex items-center gap-2 text-lg font-bold text-slate-900 dark:text-white">
-                                    <Rocket size={18} className="text-indigo-500 dark:text-indigo-400" aria-hidden="true" /> Future Improvements
+                                <h4 className="mb-1 flex items-center gap-2 text-lg font-bold text-foreground">
+                                    <Rocket size={18} className="text-primary" aria-hidden="true" /> Future Improvements
                                 </h4>
-                                <p className="mb-4 text-sm text-slate-500 dark:text-slate-400">
+                                <p className="mb-4 text-sm text-muted-foreground">
                                     Suggested enhancements — not currently implemented in the project.
                                 </p>
                                 <ul className="space-y-3">
                                     {FUTURE.map((f) => (
                                         <li
                                             key={f}
-                                            className="flex items-start gap-3 rounded-xl border border-slate-200 bg-white p-4 text-sm leading-relaxed text-slate-600 dark:border-slate-800 dark:bg-[#11162a] dark:text-slate-400"
+                                            className="flex items-start gap-3 rounded-xl border border-border bg-card p-4 text-sm leading-relaxed text-muted-foreground"
                                         >
-                                            <CheckCircle2 size={18} className="mt-0.5 shrink-0 text-indigo-500 dark:text-indigo-400" aria-hidden="true" />
+                                            <CheckCircle2 size={18} className="mt-0.5 shrink-0 text-primary" aria-hidden="true" />
                                             <span>{f}</span>
                                         </li>
                                     ))}
@@ -1470,8 +1470,8 @@ export default function BrainTumorProjectDescription() {
 
                 {/* ------------------------------ Footer ---------------------------- */}
                 <FadeIn>
-                    <footer className="border-t border-slate-200 pt-10 text-center dark:border-slate-800">
-                        <p className="text-sm text-slate-500 dark:text-slate-400">
+                    <footer className="border-t border-border pt-10 text-center">
+                        <p className="text-sm text-muted-foreground">
                             Licensed under the MIT License · Copyright (c) 2026 Harsh Wadari
                         </p>
                         <div className="mt-6 flex flex-wrap items-center justify-center gap-6">
@@ -1479,7 +1479,7 @@ export default function BrainTumorProjectDescription() {
                                 href={LINKS.github}
                                 target="_blank"
                                 rel="noopener noreferrer"
-                                className="inline-flex items-center gap-2 rounded-md font-medium text-indigo-500 transition-colors hover:text-indigo-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 dark:text-indigo-400 dark:hover:text-indigo-300"
+                                className="inline-flex items-center gap-2 rounded-md font-medium text-primary transition-colors hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
                             >
                                 <Github size={16} aria-hidden="true" /> Source Code
                             </Link>
@@ -1487,13 +1487,13 @@ export default function BrainTumorProjectDescription() {
                                 href={LINKS.demo}
                                 target="_blank"
                                 rel="noopener noreferrer"
-                                className="inline-flex items-center gap-2 rounded-md font-medium text-indigo-500 transition-colors hover:text-indigo-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 dark:text-indigo-400 dark:hover:text-indigo-300"
+                                className="inline-flex items-center gap-2 rounded-md font-medium text-primary transition-colors hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
                             >
                                 Live Demo <ExternalLink size={16} aria-hidden="true" />
                             </Link>
                             <Link
                                 href={LINKS.back}
-                                className="inline-flex items-center gap-2 rounded-md font-medium text-indigo-500 transition-colors hover:text-indigo-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 dark:text-indigo-400 dark:hover:text-indigo-300"
+                                className="inline-flex items-center gap-2 rounded-md font-medium text-primary transition-colors hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
                             >
                                 <ArrowLeft size={16} aria-hidden="true" /> Back to Projects
                             </Link>

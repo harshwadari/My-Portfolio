@@ -363,10 +363,10 @@ const parallax = (n: number) =>
     `translate3d(calc(var(--px, 0) * ${n}px), calc(var(--py, 0) * ${n}px), 0)`
 
 const iconButton =
-    "inline-flex h-9 w-9 items-center justify-center rounded-lg text-slate-500 dark:text-slate-400 transition-colors hover:bg-slate-100 hover:text-indigo-600 dark:hover:bg-slate-800 dark:hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500"
+    "inline-flex h-9 w-9 items-center justify-center rounded-lg text-muted-foreground transition-colors hover:bg-secondary hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
 
 const disabledIconButton =
-    "inline-flex h-9 w-9 cursor-not-allowed items-center justify-center rounded-lg text-slate-400 opacity-50 dark:text-slate-500"
+    "inline-flex h-9 w-9 cursor-not-allowed items-center justify-center rounded-lg text-muted-foreground opacity-50"
 
 function ProjectCard({ project, index }: { project: Project; index: number }) {
     const cardRef = useTilt<HTMLElement>(6)
@@ -379,7 +379,7 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
             <article
                 ref={cardRef}
                 aria-labelledby={titleId}
-                className="group relative flex h-full flex-col rounded-2xl border border-slate-200 bg-white transition-[transform,border-color,box-shadow] duration-300 hover:border-indigo-500/50 hover:shadow-2xl hover:shadow-indigo-500/10 focus-within:border-indigo-500/50 dark:border-slate-800 dark:bg-[#11162a]"
+                className="group relative flex h-full flex-col surface-card transition-[transform,border-color,box-shadow] duration-300 hover:border-primary/50 hover:shadow-2xl hover:shadow-primary/10 focus-within:border-primary/50"
                 style={{
                     transformStyle: "preserve-3d",
                     transform: "rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg))",
@@ -388,10 +388,10 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
                 {/* Artwork banner (clipped, parallax layers) */}
                 <div
                     aria-hidden="true"
-                    className="relative h-36 overflow-hidden rounded-t-[15px] border-b border-slate-200/80 bg-gradient-to-br from-indigo-500/10 via-transparent to-purple-500/10 dark:border-slate-800"
+                    className="relative h-36 overflow-hidden rounded-t-[15px] border-b border-border/80 bg-gradient-to-br from-primary/10 via-transparent to-highlight/10"
                 >
                     <div
-                        className="absolute -inset-4 text-slate-400/40 transition-transform duration-200 ease-out motion-reduce:transition-none dark:text-slate-600/40"
+                        className="absolute -inset-4 text-muted-foreground/40 transition-transform duration-200 ease-out motion-reduce:transition-none"
                         style={{
                             backgroundImage: "radial-gradient(currentColor 1px, transparent 1px)",
                             backgroundSize: "18px 18px",
@@ -401,11 +401,11 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
                         }}
                     />
                     <div
-                        className="absolute -left-8 top-6 h-28 w-28 rounded-full bg-purple-500/15 blur-2xl transition-transform duration-200 ease-out motion-reduce:transition-none"
+                        className="absolute -left-8 top-6 h-28 w-28 rounded-full bg-primary/15 blur-2xl transition-transform duration-200 ease-out motion-reduce:transition-none"
                         style={{ transform: parallax(8) }}
                     />
                     <div
-                        className="absolute inset-y-0 right-0 flex w-3/5 items-center justify-center text-indigo-500 transition-transform duration-200 ease-out motion-reduce:transition-none dark:text-indigo-400"
+                        className="absolute inset-y-0 right-0 flex w-3/5 items-center justify-center text-primary transition-transform duration-200 ease-out motion-reduce:transition-none"
                         style={{ transform: parallax(-14) }}
                     >
                         <ProjectArt
@@ -422,14 +422,14 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
                     style={{
                         transform: "translateZ(1px)",
                         background:
-                            "radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%), rgba(99,102,241,0.16), rgba(168,85,247,0.06) 40%, transparent 70%)",
+                            "radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%), var(--glow), var(--glow-soft) 40%, transparent 70%)",
                     }}
                 />
 
                 {/* Floating index badge */}
                 <span
                     aria-hidden="true"
-                    className="absolute left-5 top-5 rounded-full border border-indigo-500/20 bg-white/90 px-3 py-1 font-mono text-xs font-medium text-indigo-600 dark:bg-[#0b0f1a]/80 dark:text-indigo-300"
+                    className="absolute left-5 top-5 rounded-full border border-primary/20 bg-card/90 px-3 py-1 font-mono text-xs font-medium text-primary"
                     style={{ transform: "translateZ(44px)" }}
                 >
                     {String(index + 1).padStart(2, "0")}
@@ -443,7 +443,7 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
                     <div className="mb-4 flex items-start justify-between gap-4">
                         <h3
                             id={titleId}
-                            className="text-2xl font-bold leading-snug text-slate-900 transition-colors group-hover:text-indigo-500 dark:text-white dark:group-hover:text-indigo-400"
+                            className="text-2xl font-bold leading-snug text-foreground transition-colors group-hover:text-primary"
                         >
                             {project.title}
                         </h3>
@@ -504,7 +504,7 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
                         </div>
                     </div>
 
-                    <p className="mb-6 text-base leading-relaxed text-slate-600 dark:text-slate-400 md:text-lg">
+                    <p className="mb-6 text-base leading-relaxed text-muted-foreground md:text-lg">
                         {project.description}
                     </p>
 
@@ -512,7 +512,7 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
                         {project.tags.map((tag) => (
                             <li
                                 key={tag}
-                                className="rounded-full border border-slate-200/70 bg-slate-100 px-3 py-1 text-sm font-medium text-indigo-600 transition-colors hover:border-indigo-500/40 dark:border-slate-700/50 dark:bg-slate-800/50 dark:text-indigo-300"
+                                className="rounded-full border border-border/70 bg-secondary px-3 py-1 text-sm font-medium text-primary transition-colors hover:border-primary/40"
                             >
                                 {tag}
                             </li>
@@ -534,30 +534,20 @@ export default function Projects() {
     return (
         <section
             id="projects"
-            className="relative min-h-screen w-full overflow-hidden bg-white px-6 py-20 text-slate-900 dark:bg-[#0b0f1a] dark:text-slate-100"
+            className="relative min-h-screen w-full overflow-hidden bg-background py-20 text-foreground"
         >
-            {/* Ambient background accents */}
-            <div
-                aria-hidden="true"
-                className="pointer-events-none absolute -top-32 right-0 h-96 w-96 rounded-full bg-indigo-500/10 blur-3xl"
-            />
-            <div
-                aria-hidden="true"
-                className="pointer-events-none absolute bottom-0 left-0 h-96 w-96 rounded-full bg-purple-500/10 blur-3xl"
-            />
-
-            <div className="relative mx-auto max-w-7xl">
+            <div className="relative portfolio-shell">
                 <FadeIn>
                     <div className="mb-16">
                         <h2 className="flex items-center gap-4 text-4xl font-bold">
-                            <span className="text-indigo-500">05.</span>
+                            <span className="text-primary">02.</span>
                             <span>Projects</span>
                             <span
                                 aria-hidden="true"
-                                className="hidden h-px flex-1 bg-gradient-to-r from-indigo-500/40 to-transparent sm:block"
+                                className="hidden h-px flex-1 bg-gradient-to-r from-primary/40 to-transparent sm:block"
                             />
                         </h2>
-                        <p className="mt-4 max-w-2xl text-lg text-slate-600 dark:text-slate-400">
+                        <p className="mt-4 max-w-2xl text-lg text-muted-foreground">
                             End-to-end projects spanning machine learning, computer vision, and full-stack development.
                         </p>
                     </div>
@@ -585,7 +575,7 @@ export default function Projects() {
                             href="https://github.com/harshwadari"
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="inline-flex items-center gap-2 rounded-md font-medium text-indigo-500 transition-colors hover:text-indigo-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 dark:text-indigo-400 dark:hover:text-indigo-300"
+                            className="inline-flex items-center gap-2 rounded-md font-medium text-primary transition-colors hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
                         >
                             View Github Profile <ExternalLink size={16} />
                         </Link>

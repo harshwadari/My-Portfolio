@@ -9,13 +9,13 @@ import CodingProfiles from "./components/codingProfiles"
 
 export default function Home() {
   return (
-    <main className="min-h-screen bg-[#0b0f1a]">
+    <main className="min-h-screen bg-background">
       <Section1 />
       <About />
-      <Education />
-      <Skills />
-      <CodingProfiles/>
       <Projects />
+      <Skills />
+      <CodingProfiles />
+      <Education />
       <Contact />
       <Footer />
     </main>
