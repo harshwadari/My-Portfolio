@@ -16,7 +16,7 @@ export default function Home() {
       <Skills />
       <CodingProfiles />
       <Education />
-      <Contact />
+      <Contact direct={Boolean(process.env.RESEND_API_KEY && process.env.CONTACT_FROM && process.env.TURNSTILE_SECRET_KEY && process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY)} />
       <Footer />
     </main>
   )

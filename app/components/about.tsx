@@ -1,6 +1,6 @@
 "use client"
 
-import { useEffect, useState, type ReactNode } from "react"
+import { useState, type ReactNode } from "react"
 import {
   ArrowUpRight, BookOpen, BrainCircuit, BriefcaseBusiness, Film, Gamepad2,
   GraduationCap, MapPin, Music2, Server, Zap,
@@ -8,7 +8,7 @@ import {
 import { FaJava } from "react-icons/fa"
 import { SiApachekafka, SiSpringboot } from "react-icons/si"
 import { activity, type ActivityDay } from "./codolio-activity"
-import { WorldMap } from "./world-map"
+import { IndiaMap, LocalTime } from "./india-map"
 import { FadeIn } from "./ui/fade-in"
 
 const interests = [
@@ -40,20 +40,6 @@ function Card({ children, delay, className = "" }: { children: ReactNode; delay:
       </div>
     </FadeIn>
   )
-}
-
-function LocalTime() {
-  const [time, setTime] = useState("")
-  useEffect(() => {
-    const clock = new Intl.DateTimeFormat("en-GB", {
-      timeZone: "Asia/Kolkata", hour: "2-digit", minute: "2-digit", second: "2-digit",
-    })
-    const tick = () => setTime(clock.format(new Date()))
-    tick()
-    const timer = setInterval(tick, 1000)
-    return () => clearInterval(timer)
-  }, [])
-  return <time className="font-mono text-lg text-primary">{time || "--:--:--"} IST</time>
 }
 
 function Interests() {
@@ -167,8 +153,8 @@ export default function About() {
                   <div className="flex items-center gap-2 text-muted-foreground"><GraduationCap size={17} />Graduating 2027</div>
                   <div className="flex items-center gap-2 text-muted-foreground"><BriefcaseBusiness size={17} />Open to opportunities</div>
                 </div>
-                <div className="mx-auto w-full min-w-44 max-w-80 flex-1">
-                  <WorldMap />
+                <div className="mx-auto w-full min-w-36 max-w-56 flex-1">
+                  <IndiaMap />
                 </div>
               </div>
             </Card>

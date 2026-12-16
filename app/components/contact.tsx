@@ -1,202 +1,110 @@
 "use client"
 
-import Link from "next/link"
-import { Mail, MapPin, Github, Linkedin, Send } from "lucide-react"
-import { FadeIn } from "./ui/fade-in"
+import { useRef, useState } from "react"
+import { Check, Copy, LoaderCircle, MapPin, Send } from "lucide-react"
+import { useForm } from "react-hook-form"
+import { zodResolver } from "@hookform/resolvers/zod"
+import { Toaster, toast } from "sonner"
+import { Turnstile, type TurnstileInstance } from "@marsidev/react-turnstile"
+import { contactSchema, subjects, type ContactData } from "../contact-schema"
+import { IndiaMap, LocalTime } from "./india-map"
+import { address, gmail, SocialLinks } from "./social-links"
 
-export default function Contact() {
-    const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
-        e.preventDefault()
+const field = "mt-2 w-full rounded-xl border border-border bg-background px-4 py-3 font-normal outline-none focus:border-primary"
+const labels = { name: "Name", email: "Email", subject: "Subject", message: "Message" } as const
 
-        const form = e.currentTarget
+export default function Contact({direct}: {direct: boolean}) {
+  const [copied, setCopied] = useState(false)
+  const [token, setToken] = useState("")
+  const [fallback, setFallback] = useState(false)
+  const widget = useRef<TurnstileInstance>(null)
+  const { register, handleSubmit, reset, formState: { errors, isSubmitting } } = useForm<ContactData>({
+    resolver: zodResolver(contactSchema),
+  })
+  const useGmail = !direct || fallback
 
-        const name = (form.elements.namedItem("name") as HTMLInputElement).value
-        const email = (form.elements.namedItem("email") as HTMLInputElement).value
-        const subject = (form.elements.namedItem("subject") as HTMLInputElement).value
-        const message = (form.elements.namedItem("message") as HTMLTextAreaElement).value
-
-        const body = `
-Name: ${name}
-
-Email: ${email}
-
-Message:
-${message}
-        `
-
-        window.location.href = `mailto:harshwadari@gmail.com?subject=${encodeURIComponent(
-            subject
-        )}&body=${encodeURIComponent(body)}`
+  async function copy() {
+    try {
+      await navigator.clipboard.writeText(address)
+      setCopied(true)
+      setTimeout(() => setCopied(false), 2000)
+    } catch {
+      toast.error("Select the email address to copy it manually.")
     }
+  }
 
-    return (
-        <section
-            id="contact"
-            className="min-h-screen w-full bg-background py-20 text-foreground"
-        >
-            <div className="portfolio-shell">
-                <FadeIn>
-                    <h2 className="mb-16 text-4xl font-bold">
-                        <span className="mr-2 text-primary">06.</span>
-                        Contact
-                    </h2>
-                </FadeIn>
+  async function send(data: ContactData) {
+    if (useGmail) {
+      const body = "Name: " + data.name + "\nEmail: " + data.email + "\n\n" + data.message
+      window.open(gmail + "&" + new URLSearchParams({ su: data.subject, body }), "_blank", "noopener,noreferrer")
+      return
+    }
+    try {
+      const response = await fetch("/api/contact", {
+        method: "POST", headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ ...data, token }),
+      })
+      if (!response.ok) throw new Error()
+      reset()
+      toast.success("Message sent. Thanks for reaching out!")
+    } catch {
+      toast.error("Couldn’t confirm delivery. Your message is still here.")
+      setFallback(true)
+    } finally {
+      setToken("")
+      widget.current?.reset()
+    }
+  }
 
-                <div className="grid gap-12 text-lg lg:grid-cols-2">
-                    {/* Left Column */}
-                    <FadeIn delay={200}>
-                        <div className="flex flex-col justify-between">
-                            <div>
-                                <h3 className="mb-6 text-3xl font-bold text-foreground">
-                                    Let's Connect
-                                </h3>
-
-                                <p className="mb-8 max-w-md text-muted-foreground">
-                                    I'm currently looking for internship and software
-                                    engineering opportunities. Whether you have a
-                                    question, project idea, or just want to connect,
-                                    feel free to reach out.
-                                </p>
-
-                                <div className="space-y-6">
-                                    <a
-                                        href="mailto:harshwadari@gmail.com"
-                                        className="flex items-center gap-4 text-muted-foreground transition-colors hover:text-primary"
-                                    >
-                                        <div className="flex h-12 w-12 items-center justify-center rounded-full border border-border bg-card shadow-sm">
-                                            <Mail size={20} />
-                                        </div>
-
-                                        <span>harshwadari@gmail.com</span>
-                                    </a>
-
-                                    <div className="flex items-center gap-4 text-muted-foreground">
-                                        <div className="flex h-12 w-12 items-center justify-center rounded-full border border-border bg-card shadow-sm">
-                                            <MapPin size={20} />
-                                        </div>
-
-                                        <span>Mumbai, India</span>
-                                    </div>
-                                </div>
-                            </div>
-
-                            <div className="mt-12">
-                                <h4 className="mb-4 text-lg font-semibold text-foreground">
-                                    Connect With Me
-                                </h4>
-
-                                <div className="flex gap-4">
-                                    <Link
-                                        href="https://github.com/harshwadari"
-                                        target="_blank"
-                                        className="flex h-12 w-12 items-center justify-center rounded-full border border-border bg-card text-muted-foreground shadow-sm transition-all hover:border-primary hover:bg-primary hover:text-primary-foreground"
-                                    >
-                                        <Github size={20} />
-                                    </Link>
-
-                                    <Link
-                                        href="https://www.linkedin.com/in/harsh-wadari/"
-                                        target="_blank"
-                                        className="flex h-12 w-12 items-center justify-center rounded-full border border-border bg-card text-muted-foreground shadow-sm transition-all hover:border-primary hover:bg-primary hover:text-primary-foreground"
-                                    >
-                                        <Linkedin size={20} />
-                                    </Link>
-                                </div>
-                            </div>
-                        </div>
-                    </FadeIn>
-
-                    {/* Right Column */}
-                    <FadeIn delay={400}>
-                        <form
-                            onSubmit={handleSubmit}
-                            className="space-y-6 surface-card p-8 shadow-xl"
-                        >
-                            <div className="grid gap-6 md:grid-cols-2">
-                                <div className="space-y-2">
-                                    <label
-                                        htmlFor="name"
-                                        className="text-sm font-medium text-muted-foreground"
-                                    >
-                                        Name
-                                    </label>
-
-                                    <input
-                                        id="name"
-                                        name="name"
-                                        type="text"
-                                        required
-                                        placeholder="John Doe"
-                                        className="w-full rounded-lg border border-border bg-muted px-4 py-3 text-foreground focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary"
-                                    />
-                                </div>
-
-                                <div className="space-y-2">
-                                    <label
-                                        htmlFor="email"
-                                        className="text-sm font-medium text-muted-foreground"
-                                    >
-                                        Email
-                                    </label>
-
-                                    <input
-                                        id="email"
-                                        name="email"
-                                        type="email"
-                                        required
-                                        placeholder="john@example.com"
-                                        className="w-full rounded-lg border border-border bg-muted px-4 py-3 text-foreground focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary"
-                                    />
-                                </div>
-                            </div>
-
-                            <div className="space-y-2">
-                                <label
-                                    htmlFor="subject"
-                                    className="text-sm font-medium text-muted-foreground"
-                                >
-                                    Subject
-                                </label>
-
-                                <input
-                                    id="subject"
-                                    name="subject"
-                                    type="text"
-                                    required
-                                    placeholder="Project Inquiry"
-                                    className="w-full rounded-lg border border-border bg-muted px-4 py-3 text-foreground focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary"
-                                />
-                            </div>
-
-                            <div className="space-y-2">
-                                <label
-                                    htmlFor="message"
-                                    className="text-sm font-medium text-muted-foreground"
-                                >
-                                    Message
-                                </label>
-
-                                <textarea
-                                    id="message"
-                                    name="message"
-                                    rows={5}
-                                    required
-                                    placeholder="Your message here..."
-                                    className="w-full resize-none rounded-lg border border-border bg-muted px-4 py-3 text-foreground focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary"
-                                />
-                            </div>
-
-                            <button
-                                type="submit"
-                                className="flex w-full items-center justify-center gap-2 button-primary px-8 py-4 font-bold"
-                            >
-                                <Send size={18} />
-                                Send Message
-                            </button>
-                        </form>
-                    </FadeIn>
-                </div>
+  return (
+    <section id="contact" className="bg-background py-20">
+      <Toaster position="bottom-center" theme="system" />
+      <div className="portfolio-shell">
+        <h2 className="mb-10 text-4xl font-bold"><span className="mr-2 text-primary">06.</span> Contact</h2>
+        <div className="grid items-center gap-10 lg:grid-cols-2 lg:gap-16">
+          <div>
+            <p className="mb-4 flex items-center gap-2 text-sm text-primary"><span className="size-2 rounded-full bg-primary" /> Available for opportunities</p>
+            <h3 className="max-w-lg text-4xl font-bold tracking-tight sm:text-5xl">Let’s build something <span className="text-primary">together.</span></h3>
+            <p className="my-5 max-w-xl leading-relaxed text-muted-foreground">I’m currently looking for software engineering internships and full-time opportunities for 2027. Whether you have an opportunity, a project idea, or simply want to talk about technology, I’d love to hear from you.</p>
+            <div className="flex items-center gap-2">
+              <a href={gmail} target="_blank" rel="noopener noreferrer" className="break-all font-medium hover:text-primary">{address}</a>
+              <button onClick={copy} aria-label={copied ? "Copied" : "Copy email"} className="cursor-pointer rounded-lg p-2 text-primary hover:bg-primary/10">
+                {copied ? <Check size={18} /> : <Copy size={18} />}
+              </button>
             </div>
-        </section>
-    )
+            <div className="my-5 flex flex-wrap items-center gap-4">
+              <div className="space-y-2"><p className="flex items-center gap-2"><MapPin size={17} className="text-primary" />Mumbai, India</p><LocalTime /></div>
+              <div className="min-w-24 max-w-32 flex-1"><IndiaMap /></div>
+            </div>
+            <div className="flex gap-3"><SocialLinks /></div>
+          </div>
+          <form noValidate onSubmit={handleSubmit(send)} className="surface-card grid min-w-0 gap-5 p-5 sm:p-8">
+            {(Object.keys(labels) as (keyof ContactData)[]).map(key => (
+              <label key={key} className="min-w-0 text-sm font-medium">
+                {labels[key]}
+                {key === "subject" ? (
+                  <select {...register(key)} className={field} defaultValue="">
+                    <option value="" disabled>Choose a subject</option>
+                    {subjects.map(subject => <option key={subject}>{subject}</option>)}
+                  </select>
+                ) : key === "message" ? (
+                  <textarea {...register(key)} className={field} rows={5} maxLength={2000} placeholder="Tell me about your idea or opportunity…" />
+                ) : (
+                  <input {...register(key)} className={field} type={key === "email" ? "email" : "text"} autoComplete={key} maxLength={key === "email" ? 254 : 100} />
+                )}
+                {errors[key] && <span role="alert" className="mt-1 block text-xs text-destructive">{errors[key].message}</span>}
+              </label>
+            ))}
+            {!useGmail && <Turnstile ref={widget} siteKey={process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY!}
+              options={{size: "flexible"}} onSuccess={setToken} onExpire={() => setToken("")} onError={() => setFallback(true)} />}
+            <button disabled={isSubmitting || (!useGmail && !token)} className="button-primary flex cursor-pointer items-center justify-center gap-2 py-3 font-medium disabled:opacity-60">
+              {isSubmitting ? <LoaderCircle className="animate-spin" size={17} /> : <Send size={17} />}
+              {useGmail ? "Open Gmail draft" : isSubmitting ? "Sending…" : "Send Message"}
+            </button>
+            {useGmail && <p className="text-center text-xs text-muted-foreground">Review and send your message in Gmail.</p>}
+          </form>
+        </div>
+      </div>
+    </section>
+  )
 }

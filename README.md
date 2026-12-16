@@ -118,3 +118,14 @@ This project is open source and available under the MIT License.
 ---
 
 ⭐ If you like this project, consider giving it a star.
+
+## Contact form
+
+The form opens a Gmail draft by default. For direct delivery, set all four variables in .env.local or the deployment environment before building.
+
+- `RESEND_API_KEY` is the server-side Resend key.
+- `CONTACT_FROM` is a sender address on your verified Resend domain.
+- `NEXT_PUBLIC_TURNSTILE_SITE_KEY` is the public Cloudflare Turnstile widget key for the portfolio hostname.
+- `TURNSTILE_SECRET_KEY` is the matching server-side verification key.
+
+Rebuild after changing these settings. The route verifies Turnstile before sending to the fixed portfolio inbox. The visitor's address is used for replies. Failed delivery keeps form values available for a Gmail draft.

@@ -1,6 +1,7 @@
 "use client"
 import { type CSSProperties, useEffect, useRef, useState } from "react"
-import { ChevronDown, Copy, X, ExternalLink, Download, Code2, Linkedin, Github, Mail } from "lucide-react"
+import { ChevronDown, Copy, X, ExternalLink, Download, Code2, Mail } from "lucide-react"
+import { SocialLinks, resume, address } from "./social-links"
 import HeroVisual from "./hero-visual"
 import { FadeIn } from "./ui/fade-in"
 
@@ -92,37 +93,17 @@ export default function Section1() {
               </a>
 
               <a
-                href="https://drive.google.com/file/d/1pOArg3MmfwZaG7pQvGkgUHIeXUKZmoMZ/view?usp=sharing"
+                href={resume} rel="noopener noreferrer"
+                target="_blank"
                 className="flex items-center gap-2 button-outline px-3 py-3 sm:px-6"
               >
                 <Download size={18} />
-                Download Resume
+                View Resume
               </a>
             </div>
 
             <div className="flex gap-4 mt-8">
-              {/* LinkedIn */}
-              <a
-                aria-label="LinkedIn"
-                href="https://www.linkedin.com/in/harsh-wadari/"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex items-center justify-center w-12 h-12 rounded-full border border-border text-muted-foreground hover:border-primary hover:text-primary transition"
-              >
-                <Linkedin size={20} />
-              </a>
-
-              {/* GitHub */}
-              <a
-                aria-label="GitHub"
-                href="https://github.com/harshwadari"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex items-center justify-center w-12 h-12 rounded-full border border-border text-muted-foreground hover:border-primary hover:text-primary transition"
-              >
-                <Github size={20} />
-              </a>
-
+              <SocialLinks includeEmail={false} />
               <EmailOptions />
             </div>
           </div>
@@ -141,7 +122,7 @@ export default function Section1() {
   )
 }
 
-const address = "harshwadari@gmail.com"
+
 
 function EmailOptions() {
   const dialog = useRef<HTMLDialogElement>(null)
