@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 220" fill="none" stroke="#27b6a3" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  <defs>
+    <linearGradient id="leaf" x1="0" y1="1" x2="1" y2="0">
+      <stop stop-color="#0c3536"/><stop offset="1" stop-color="#118677"/>
+    </linearGradient>
+  </defs>
+  <path d="M145 60V33h27m136 0h27v27m0 100v27h-27m-136 0h-27v-27" stroke-width="3"/>
+  <g transform="rotate(29 240 110)">
+    <path d="M240 24Q221 47 206 55l6 4q-20 14-26 36l9-3q-18 19-5 43l3-7q6 29 47 40 38-12 46-40l4 7q11-25-4-43l8 3q-7-21-26-36l5-4q-19-11-33-31Z" fill="url(#leaf)"/>
+    <path d="M240 24v144q-35-11-47-40l-3 7q-13-24 5-43l-9 3q6-22 26-36l-6-4Z" fill="#2dd4bf" opacity=".25"/>
+    <path d="M240 47v115q0 19-6 32m6-108-19-17m19 17 18-17m-18 47-34-27m34 27 34-27m-34 55-39-30m39 30 39-30" stroke="#81e1c6"/>
+    <g fill="#0c3739" stroke="#a4ffdd">
+      <circle cx="223" cy="93" r="6"/><circle cx="259" cy="116" r="9"/><circle cx="271" cy="109" r="3"/>
+    </g>
+  </g>
+  <path d="M115 101h250" stroke-width="8" opacity=".18"/>
+  <path d="M115 101h250" stroke="#4be5bf"/>
+  <circle cx="254" cy="125" r="20" stroke-dasharray="3 5"/>
+  <path d="m270 137 24 20h75"/><circle cx="369" cy="157" r="4" fill="#64ead1"/>
+</svg>

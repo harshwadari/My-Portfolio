@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 220" fill="none" stroke="#27b6a3" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  <defs>
+    <g id="half">
+      <path d="M236 47c-8-15-39 1-43 19-12 3-19 22-15 34-10 12-4 32 3 38-2 21 16 27 23 28 12 21 31 12 32 5Z" fill="#16444a"/>
+      <path d="M193 66q24-4 21 16m-35 18q8 12 25 5m-23 33q3-16 14-16m9 44q-5-16 10-19m9-96q-10 11 1 16m-34 21q8-14 16 0m30 2q-13-10-19 6t-16 2m35 54q-13-11-16 8m-27-17q4-14 15-11" stroke="#62b9b4"/>
+      <path d="M230 108q-9-9-14 0t-13 6q-6 7 10 6t17 15Z" fill="#071b23" stroke="#0a2730"/>
+    </g>
+  </defs>
+  <path d="M144 60V33h27m138 0h27v27m0 100v27h-27m-138 0h-27v-27" stroke-width="3"/>
+  <path d="M97 110h286M240 15v190" opacity=".45" stroke-dasharray="3 7"/>
+  <ellipse cx="240" cy="110" rx="77" ry="86" fill="#0d232a"/>
+  <use href="#half"/><use href="#half" transform="translate(480 0) scale(-1 1)"/>
+  <path d="M262 82c0-18 25-22 27-4 14 7 7 24-9 21-10 7-23-4-18-17Z" fill="#76f8d5" stroke="#acffed"/>
+  <circle cx="278" cy="84" r="26" stroke="#64ead1" stroke-dasharray="4 4"/>
+  <path d="m300 70 21-21h61"/><circle cx="382" cy="49" r="4" fill="#64ead1"/>
+</svg>
